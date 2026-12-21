@@ -17,9 +17,9 @@ jobs:
         ports:
           - 27017:27017
     env:
-      - MONGO_URI: 'mongodb://localhost:27017'
-      - MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
-      - MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+       MONGO_URI: 'mongodb://localhost:27017'
+       MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
+       MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -44,17 +44,17 @@ jobs:
         continue-on-error: true
         run: npm test
         env:
-         - MONGO_URI: 'mongodb://localhost:27017'
-         - MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
-         - MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+          MONGO_URI: 'mongodb://localhost:27017'
+          MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
+          MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
 
       - name: Check code coverage
         continue-on-error: true
         run: npm run coverage
         env:
-         - MONGO_URI: 'mongodb://localhost:27017'
-         - MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
-         - MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
+          MONGO_URI: 'mongodb://localhost:27017'
+          MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
+          MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
 
       - name: Archive Test Result
         if: always()
