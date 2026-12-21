@@ -64,7 +64,7 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           context: .
-          push: false
+          push: true
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/solar-system:${{ github.sha }}
             ${{ github.ref == 'refs/heads/main' && format('{0}/solar-system:latest', vars.DOCKERHUB_USERNAME) || '' }}
