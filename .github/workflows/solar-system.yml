@@ -23,6 +23,7 @@ jobs:
         
       - name: Cache dependencies
         uses: actions/cache@v6
+        save-always: true
         with:
           path: node_modules
           key: ${{ runner.os }}-node-modules-${{hashFiles('package-lock.json')}}
