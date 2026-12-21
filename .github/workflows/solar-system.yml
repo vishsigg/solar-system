@@ -12,9 +12,9 @@ jobs:
     name: Unit Testing
     runs-on: ubuntu-latest
     services:
-      mongodb
+      mongodb:
         image: mongo:8.3.18-noble
-        ports: 
+        ports:
           - 27017:27017
     env:
       - MONGO_URI: mongodb://localhost:27017
