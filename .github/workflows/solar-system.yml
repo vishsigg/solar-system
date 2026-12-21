@@ -47,6 +47,8 @@ jobs:
           path: test-results.xml
 
   docker-build-push:
+    permissions:
+      packages: write
     name: Docker Build and Push
     needs: unit-testing
     if: always()
