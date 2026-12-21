@@ -43,10 +43,18 @@ jobs:
       - name: Unit Testing
         continue-on-error: true
         run: npm test
+        env:
+         - MONGO_URI: mongodb://localhost:27017
+         - MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
+         - MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
 
       - name: Check code coverage
         continue-on-error: true
         run: npm run coverage
+        env:
+         - MONGO_URI: mongodb://localhost:27017
+         - MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
+         - MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
 
       - name: Archive Test Result
         if: always()
