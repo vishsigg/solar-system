@@ -10,7 +10,7 @@ on:
 jobs:
   unit-testing:
     name: Unit Testing
-    continues-on-error: true
+    continue-on-error: true
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
