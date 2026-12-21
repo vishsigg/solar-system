@@ -110,7 +110,7 @@ jobs:
       - name: Kubectl install
         uses: azure/setup-kubectl@v4
         with:
-          version: 1.36.
+          version: latest
 
       - name: Set context using Kubeconfig
         uses: azure/k8s-set-context@v5
