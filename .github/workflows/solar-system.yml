@@ -11,24 +11,26 @@ jobs:
   unit-testing:
     name: Unit Testing
     runs-on: ubuntu-latest
+    contianer:
+      image: node:18
     services:
       mongodb:
         image: mongo:8.3.18-noble
         ports:
           - 27017:27017
     env:
-      MONGO_URI: 'mongodb://localhost:27017'
+      MONGO_URI: 'mongodb://mongodb:27017'
       MONGODB_USERNAME: ${{ vars.MONGODB_USERNAME }}
       MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup NodeJS Version
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
+      # - name: Setup NodeJS Version
+      #   uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 20
+      #     cache: npm
 
       - name: Cache dependencies
         uses: actions/cache@v6
@@ -44,7 +46,7 @@ jobs:
         continue-on-error: true
         run: npm test
         env:
-          MONGO_URI: 'mongodb://localhost:27017'
+          MONGO_URI: 'mongodb://mongodb:27017'
           MONGODB_USERNAME: ${{ vars.MONGODB_USERNAME }}
           MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
 
@@ -52,7 +54,7 @@ jobs:
         continue-on-error: true
         run: npm run coverage
         env:
-          MONGO_URI: 'mongodb://localhost:27017'
+          MONGO_URI: 'mongodb://mongodb:27017'
           MONGODB_USERNAME: ${{ vars.MONGODB_USERNAME }}
           MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
 
