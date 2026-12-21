@@ -11,6 +11,15 @@ jobs:
   unit-testing:
     name: Unit Testing
     runs-on: ubuntu-latest
+    services:
+      mongodb
+        image: mongo:8.3.18-noble
+        ports: 
+          - 27017:27017
+    env:
+      - MONGO_URI: mongodb://localhost:27017
+      - MONGODB_USERNAME: ${{var.MONGODB_USERNAME}}
+      - MONGODB_PASSWORD: ${{secrets.MONGODB_PASSWORD}}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
