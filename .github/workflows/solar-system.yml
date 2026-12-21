@@ -39,7 +39,8 @@ jobs:
 
   docker-build-push:
     name: Docker Build and Push
-    # needs: unit-testing
+    needs: unit-testing
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
