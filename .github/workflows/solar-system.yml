@@ -119,7 +119,7 @@ jobs:
           kubeconfig: ${{secrets.KUBECONFIG}}
 
       - name: Fetch cluster details
-        runs: |
+        run: |
           kubectl version --short
           echo ------------------------
           kubectl get nodes
