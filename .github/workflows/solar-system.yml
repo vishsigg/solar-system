@@ -58,12 +58,12 @@ jobs:
           MONGODB_USERNAME: ${{ vars.MONGODB_USERNAME }}
           MONGODB_PASSWORD: ${{ secrets.MONGODB_PASSWORD }}
 
-      - name: Archive Test Result
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: Mocha-Test-Result
-          path: test-results.xml
+      # - name: Archive Test Result
+      #   if: always()
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: Mocha-Test-Result
+      #     path: test-results.xml
 
       - name: Add report file to directory
         if: always()
@@ -82,7 +82,7 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: 'ap-south-1'   # optional: defaults to us-east-1
-          SOURCE_DIR: 'reports/test-results.xml'      # optional: defaults to entire repository
+          SOURCE_DIR: 'reports'      # optional: defaults to entire repository
 
   # docker-build-push:
   #   permissions:
