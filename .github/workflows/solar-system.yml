@@ -67,7 +67,7 @@ jobs:
 
       - name: Add report file to directory
         if: always()
-        runs: |
+        run: |
           mkdir report
           cp test-results.xml report/
 
