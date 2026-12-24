@@ -10,7 +10,7 @@ on:
 jobs:
   unit-testing:
     name: Unit Testing
-    runs-on: [self-hosted, Linux, X64]
+    runs-on: self-hosted
     container:
       image: node:18
     services:
