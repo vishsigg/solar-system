@@ -1,0 +1,20 @@
+name: 'node-dependency'
+description: 'node-installs dependencies'
+inputs:
+  file-path:
+    description: 'The path to cache /root etc..'
+    required: true
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Cache dependencies
+      uses: actions/cache@v6
+      with:
+        path: ${inputs.file-path}
+        key: ${{ runner.os }}-node-modules-${{ hashFiles('package-lock.json') }}
+          # save-always: true
+
+    - name: Install Dependencies
+      run: npm ci
+      shell: bash

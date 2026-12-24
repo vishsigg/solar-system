@@ -26,21 +26,26 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Custom action - cache and install npm packages
+        uses: .github/custom-actions/npm-action
+        with:
+          file-path: node_modules
+
       # - name: Setup NodeJS Version
       #   uses: actions/setup-node@v4
       #   with:
       #     node-version: 20
       #     cache: npm
 
-      - name: Cache dependencies
-        uses: actions/cache@v6
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-node-modules-${{ hashFiles('package-lock.json') }}
-          save-always: true
+      # - name: Cache dependencies
+      #   uses: actions/cache@v6
+      #   with:
+      #     path: node_modules
+      #     key: ${{ runner.os }}-node-modules-${{ hashFiles('package-lock.json') }}
+      #     save-always: true
 
-      - name: Install Dependencies
-        run: npm ci
+      # - name: Install Dependencies
+      #   run: npm ci
 
       - name: Unit Testing
         continue-on-error: true
