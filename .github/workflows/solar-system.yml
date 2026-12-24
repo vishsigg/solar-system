@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Custom action - cache and install npm packages
-        uses: ./ .github/custom-actions/npm-action
+        uses: ./.github/custom-actions/npm-action
         with:
           file-path: node_modules
 
