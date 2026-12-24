@@ -65,7 +65,14 @@ jobs:
           name: Mocha-Test-Result
           path: test-results.xml
 
+      - name: Add report file to directory
+        if: always()
+        runs: |
+          mkdir report
+          cp test-results.xml report/
+
       - name: Upload report to AWS S3
+        if: always()
         continue-on-error: true
         uses: jakejarvis/s3-sync-action@master
         with:
